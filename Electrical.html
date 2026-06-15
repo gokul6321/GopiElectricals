@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voltaire Electrical & Lighting — Premium Electrical Solutions</title>
+  <meta name="description" content="Luxury electrical solutions — home automation, architectural lighting, premium switchgear, solar and EV charging. Serving discerning clients across Tamil Nadu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --gold: #B8964E;
+      --gold-light: #D4B06A;
+      --gold-dark: #8A6F38;
+      --ink: #0D0D0D;
+      --ink-2: #1A1A1A;
+      --ink-3: #2C2C2C;
+      --stone: #F5F3EF;
+      --stone-2: #EDE9E0;
+      --stone-3: #D8D2C4;
+      --white: #FFFFFF;
+      --muted: #7A7570;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', system-ui, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); background: var(--white); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+
+    /* NAV */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 48px; background: var(--ink-2);
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .nav-logo { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; text-decoration: none; display: block; }
+    .nav-logo span { display: block; font-size: 9px; font-family: var(--sans); letter-spacing: 4px; color: var(--stone-3); font-weight: 300; margin-top: 1px; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { color: var(--stone-3); text-decoration: none; font-size: 12px; letter-spacing: 2px; font-weight: 400; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { background: var(--gold); color: var(--ink); font-size: 11px; letter-spacing: 2px; font-weight: 500; text-transform: uppercase; padding: 10px 20px; text-decoration: none; transition: background 0.2s; }
+    .nav-cta:hover { background: var(--gold-light); }
+    .nav-hamburger { display: none; background: none; border: none; cursor: pointer; color: var(--stone-3); font-size: 24px; }
+
+    /* HERO */
+    .hero { background: var(--ink); min-height: 88vh; display: grid; grid-template-columns: 1fr 1fr; position: relative; overflow: hidden; }
+    .hero-left { padding: 80px 48px; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 2; }
+    .hero-eyebrow { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 400; margin-bottom: 24px; }
+    .hero-title { font-family: var(--serif); font-size: 64px; font-weight: 300; color: var(--white); line-height: 1.1; margin-bottom: 24px; }
+    .hero-title em { color: var(--gold); font-style: normal; }
+    .hero-body { font-size: 15px; color: var(--stone-3); max-width: 380px; line-height: 1.8; margin-bottom: 40px; font-weight: 300; }
+    .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--gold); color: var(--ink); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 14px 28px; font-weight: 500; cursor: pointer; border: none; font-family: var(--sans); transition: background 0.2s; }
+    .btn-primary:hover { background: var(--gold-light); }
+    .btn-ghost { color: var(--stone-3); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; font-weight: 400; cursor: pointer; background: none; border: none; font-family: var(--sans); display: flex; align-items: center; gap: 8px; padding: 0; transition: color 0.2s; }
+    .btn-ghost:hover { color: var(--gold); }
+    .hero-right { position: relative; overflow: hidden; }
+    .hero-visual { width: 100%; height: 100%; min-height: 400px; background: #111; display: flex; align-items: center; justify-content: center; position: relative; }
+    .hero-pattern { position: absolute; inset: 0; opacity: 0.06; background-image: repeating-linear-gradient(0deg, transparent, transparent 39px, #B8964E 39px, #B8964E 40px), repeating-linear-gradient(90deg, transparent, transparent 39px, #B8964E 39px, #B8964E 40px); }
+    .hero-product-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(184,150,78,0.3); padding: 40px; text-align: center; position: relative; z-index: 2; width: 280px; }
+    .product-icon-hero { width: 80px; height: 80px; margin: 0 auto 24px; display: flex; align-items: center; justify-content: center; }
+    .product-icon-hero svg { width: 64px; height: 64px; stroke: var(--gold); fill: none; stroke-width: 1; }
+    .product-tag { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+    .product-name-hero { font-family: var(--serif); font-size: 22px; color: var(--white); font-weight: 300; margin-bottom: 8px; }
+    .product-sub { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+    .product-price-hero { font-size: 18px; color: var(--gold); font-weight: 300; font-family: var(--serif); }
+
+    /* TICKER */
+    .ticker { background: var(--gold); padding: 10px 0; overflow: hidden; white-space: nowrap; }
+    .ticker-inner { display: inline-flex; gap: 40px; animation: ticker 22s linear infinite; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .ticker-item { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink); font-weight: 500; display: flex; align-items: center; gap: 12px; }
+    .ticker-dot { width: 4px; height: 4px; background: var(--ink-3); border-radius: 50%; flex-shrink: 0; }
+
+    /* STATS */
+    .stats { background: var(--ink-2); padding: 60px 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; border-top: 1px solid #222; border-bottom: 1px solid #222; }
+    .stat { text-align: center; padding: 0 24px; }
+    .stat-num { font-family: var(--serif); font-size: 48px; font-weight: 300; color: var(--gold); line-height: 1; }
+    .stat-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--stone-3); margin-top: 8px; font-weight: 300; }
+
+    /* SECTION COMMON */
+    .section-eyebrow { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); font-weight: 400; margin-bottom: 16px; }
+    .section-title { font-family: var(--serif); font-weight: 300; line-height: 1.2; }
+
+    /* CATEGORIES */
+    .categories { padding: 80px 48px; background: var(--stone); }
+    .cat-header { margin-bottom: 48px; max-width: 480px; }
+    .cat-header .section-title { font-size: 40px; color: var(--ink); }
+    .cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .cat-card { background: var(--white); padding: 40px 32px; cursor: pointer; border-bottom: 2px solid transparent; transition: border-color 0.2s, background 0.2s; }
+    .cat-card:hover { border-bottom-color: var(--gold); background: var(--stone-2); }
+    .cat-icon { margin-bottom: 24px; color: var(--gold); }
+    .cat-icon i { font-size: 32px; }
+    .cat-name { font-family: var(--serif); font-size: 22px; font-weight: 400; color: var(--ink); margin-bottom: 8px; }
+    .cat-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
+    .cat-arrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+
+    /* PRODUCTS */
+    .products { padding: 80px 48px; background: var(--ink); }
+    .prod-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 48px; flex-wrap: wrap; gap: 16px; }
+    .prod-header .section-title { font-size: 40px; color: var(--white); }
+    .view-all { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); cursor: pointer; background: none; border: none; font-family: var(--sans); display: flex; align-items: center; gap: 8px; transition: color 0.2s; }
+    .view-all:hover { color: var(--gold-light); }
+    .prod-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #1a1a1a; }
+    .prod-card { background: var(--ink-2); padding: 32px; transition: background 0.2s; }
+    .prod-card:hover { background: var(--ink-3); }
+    .prod-badge { display: inline-block; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(184,150,78,0.4); padding: 4px 10px; margin-bottom: 24px; }
+    .prod-img-area { height: 140px; display: flex; align-items: center; justify-content: center; margin-bottom: 24px; }
+    .prod-img-area svg { width: 72px; height: 72px; stroke: var(--stone-3); fill: none; stroke-width: 0.8; }
+    .prod-title { font-family: var(--serif); font-size: 20px; color: var(--white); font-weight: 300; margin-bottom: 6px; }
+    .prod-sub { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+    .prod-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; border-top: 1px solid #2a2a2a; }
+    .prod-price { font-size: 16px; color: var(--gold); font-family: var(--serif); }
+    .prod-btn { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--stone-3); background: none; border: none; font-family: var(--sans); cursor: pointer; display: flex; align-items: center; gap: 6px; transition: color 0.2s; }
+    .prod-btn:hover { color: var(--gold); }
+
+    /* WHY US */
+    .why { padding: 80px 48px; background: var(--white); display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .why-left .section-title { font-size: 44px; color: var(--ink); margin-bottom: 24px; }
+    .why-body { font-size: 15px; color: var(--muted); line-height: 1.9; margin-bottom: 32px; font-weight: 300; }
+    .why-signature { font-family: var(--serif); font-size: 20px; color: var(--ink); font-style: italic; border-left: 2px solid var(--gold); padding-left: 20px; margin-bottom: 32px; line-height: 1.5; }
+    .why-right { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--stone-3); }
+    .why-box { background: var(--white); padding: 32px 24px; }
+    .why-box-icon { font-size: 24px; color: var(--gold); margin-bottom: 16px; }
+    .why-box-title { font-family: var(--serif); font-size: 18px; color: var(--ink); margin-bottom: 8px; font-weight: 400; }
+    .why-box-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* TESTIMONIALS */
+    .testimonials { background: var(--stone); padding: 80px 48px; }
+    .test-header { text-align: center; margin-bottom: 56px; }
+    .test-header .section-title { font-size: 36px; color: var(--ink); }
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .test-card { background: var(--white); padding: 36px 28px; }
+    .test-stars { color: var(--gold); font-size: 14px; letter-spacing: 3px; margin-bottom: 16px; }
+    .test-quote { font-family: var(--serif); font-size: 16px; color: var(--ink); line-height: 1.7; font-weight: 400; margin-bottom: 20px; font-style: italic; }
+    .test-author { font-size: 12px; text-transform: uppercase; letter-spacing: 2px; color: var(--muted); }
+    .test-role { font-size: 11px; color: var(--stone-3); margin-top: 2px; }
+
+    /* CONTACT */
+    .contact { background: var(--ink-2); padding: 80px 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+    .contact-left .section-title { font-size: 40px; color: var(--white); margin-bottom: 16px; }
+    .contact-body { font-size: 14px; color: var(--muted); line-height: 1.8; margin-bottom: 36px; font-weight: 300; }
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+    .contact-info-item { display: flex; align-items: flex-start; gap: 14px; color: var(--stone-3); font-size: 14px; }
+    .contact-info-item i { font-size: 18px; color: var(--gold); margin-top: 2px; flex-shrink: 0; }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--muted); font-family: var(--sans); }
+    .form-input { background: rgba(255,255,255,0.05); border: 1px solid #2a2a2a; color: var(--white); padding: 12px 16px; font-family: var(--sans); font-size: 14px; outline: none; transition: border-color 0.2s; width: 100%; }
+    .form-input:focus { border-color: rgba(184,150,78,0.6); }
+    .form-input::placeholder { color: #444; }
+    select.form-input { color: var(--stone-3); appearance: none; cursor: pointer; }
+    textarea.form-input { resize: vertical; min-height: 100px; }
+    .form-submit { background: var(--gold); color: var(--ink); border: none; font-family: var(--sans); font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 500; padding: 14px 32px; cursor: pointer; align-self: flex-start; transition: background 0.2s; margin-top: 8px; }
+    .form-submit:hover { background: var(--gold-light); }
+
+    /* FOOTER */
+    footer { background: var(--ink); padding: 40px 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid #1a1a1a; flex-wrap: wrap; gap: 20px; }
+    .footer-logo { font-family: var(--serif); font-size: 18px; color: var(--gold); letter-spacing: 2px; }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-size: 11px; color: var(--muted); }
+
+    /* MOBILE */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hamburger { display: block; }
+      .nav-mobile-open .nav-links { display: flex; flex-direction: column; position: fixed; top: 64px; left: 0; right: 0; background: var(--ink-2); padding: 24px; gap: 20px; border-bottom: 1px solid #2a2a2a; }
+      .nav-mobile-open .nav-cta { display: block; margin: 0 24px 24px; text-align: center; }
+      .hero { grid-template-columns: 1fr; min-height: auto; }
+      .hero-left { padding: 60px 24px 40px; }
+      .hero-title { font-size: 42px; }
+      .hero-right { min-height: 300px; }
+      .stats { grid-template-columns: repeat(2, 1fr); padding: 40px 24px; gap: 24px; }
+      .categories { padding: 60px 24px; }
+      .cat-grid { grid-template-columns: 1fr 1fr; }
+      .products { padding: 60px 24px; }
+      .prod-grid { grid-template-columns: 1fr; }
+      .why { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+      .why-left .section-title { font-size: 32px; }
+      .testimonials { padding: 60px 24px; }
+      .test-grid { grid-template-columns: 1fr; gap: 2px; }
+      .contact { grid-template-columns: 1fr; padding: 60px 24px; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      footer { padding: 32px 24px; flex-direction: column; align-items: flex-start; gap: 16px; }
+    }
+    @media (max-width: 600px) {
+      .cat-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 36px; }
+      .stat-num { font-size: 36px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav id="main-nav">
+    <a href="#" class="nav-logo">
+      Voltaire
+      <span>Electrical &amp; Lighting</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#categories">Products</a></li>
+      <li><a href="#why">Services</a></li>
+      <li><a href="#testimonials">Projects</a></li>
+      <li><a href="#contact">About</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get a Quote</a>
+    <button class="nav-hamburger" aria-label="Toggle menu" onclick="document.getElementById('main-nav').classList.toggle('nav-mobile-open')">
+      <i class="ti ti-menu-2"></i>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">Luxury Electrical Solutions</p>
+      <h1 class="hero-title">Where Power<br>Meets <em>Elegance</em></h1>
+      <p class="hero-body">From bespoke home automation to architectural lighting, we deliver electrical solutions that are as beautiful as they are functional — crafted for the discerning client.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="document.getElementById('categories').scrollIntoView({behavior:'smooth'})">Explore Products</button>
+        <button class="btn-ghost" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">
+          <i class="ti ti-phone" style="font-size:14px"></i> Talk to Us
+        </button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <div class="hero-pattern"></div>
+        <div class="hero-product-card">
+          <div class="product-icon-hero">
+            <svg viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="18"/>
+              <line x1="32" y1="4" x2="32" y2="14"/>
+              <line x1="32" y1="50" x2="32" y2="60"/>
+              <line x1="4" y1="32" x2="14" y2="32"/>
+              <line x1="50" y1="32" x2="60" y2="32"/>
+              <path d="M26 26 L32 20 L38 26 L36 36 L28 36 Z"/>
+            </svg>
+          </div>
+          <p class="product-tag">New Arrival</p>
+          <p class="product-name-hero">Aurora Smart Panel</p>
+          <p class="product-sub">Intelligent Load Management</p>
+          <p class="product-price-hero">From &#8377;1,24,000</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-inner">
+      <span class="ticker-item"><span class="ticker-dot"></span>Smart Home Automation</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Architectural Lighting</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Premium Switchgear</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>EV Charging Solutions</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Solar Integration</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>24/7 Service Support</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Smart Home Automation</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Architectural Lighting</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Premium Switchgear</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>EV Charging Solutions</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>Solar Integration</span>
+      <span class="ticker-item"><span class="ticker-dot"></span>24/7 Service Support</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="stat-num">18+</div><div class="stat-label">Years of Excellence</div></div>
+    <div class="stat"><div class="stat-num">2,400</div><div class="stat-label">Projects Completed</div></div>
+    <div class="stat"><div class="stat-num">340+</div><div class="stat-label">Premium Brands</div></div>
+    <div class="stat"><div class="stat-num">99%</div><div class="stat-label">Client Satisfaction</div></div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="categories" id="categories">
+    <div class="cat-header">
+      <p class="section-eyebrow">Our Range</p>
+      <h2 class="section-title">Every need.<br>One destination.</h2>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card">
+        <div class="cat-icon"><i class="ti ti-smart-home" aria-hidden="true"></i></div>
+        <p class="cat-name">Home Automation</p>
+        <p class="cat-desc">Intelligent systems that learn, adapt, and respond — turning your home into a seamless experience.</p>
+        <p class="cat-arrow">Explore <i class="ti ti-arrow-right" style="font-size:13px"></i></p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><i class="ti ti-bulb" aria-hidden="true"></i></div>
+        <p class="cat-name">Lighting Design</p>
+        <p class="cat-desc">Architectural and ambient lighting curated from the world's most respected luxury brands.</p>
+        <p class="cat-arrow">Explore <i class="ti ti-arrow-right" style="font-size:13px"></i></p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><i class="ti ti-plug" aria-hidden="true"></i></div>
+        <p class="cat-name">Premium Switchgear</p>
+        <p class="cat-desc">Schneider, Legrand, ABB — the finest modular switches and distribution boards available.</p>
+        <p class="cat-arrow">Explore <i class="ti ti-arrow-right" style="font-size:13px"></i></p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><i class="ti ti-solar-panel" aria-hidden="true"></i></div>
+        <p class="cat-name">Solar &amp; Energy</p>
+        <p class="cat-desc">Elegant solar solutions that cut costs without compromising the aesthetics of your property.</p>
+        <p class="cat-arrow">Explore <i class="ti ti-arrow-right" style="font-size:13px"></i></p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><i class="ti ti-car" aria-hidden="true"></i></div>
+        <p class="cat-name">EV Charging</p>
+        <p class="cat-desc">Home and commercial EV chargers from top manufacturers, professionally installed.</p>
+        <p class="cat-arrow">Explore <i class="ti ti-arrow-right" style="font-size:13px"></i></p>
+      </div>
+      <div class="cat-card">
+        <div class="cat-icon"><i class="ti ti-tools" aria-hidden="true"></i></div>
+        <p class="cat-name">AMC &amp; Service</p>
+        <p class="cat-desc">Annual maintenance contracts with round-the-clock priority support for your electrical systems.</p>
+        <p class="cat-arrow">Explore <i class="ti ti-arrow-right" style="font-size:13px"></i></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="products" id="products">
+    <div class="prod-header">
+      <div>
+        <p class="section-eyebrow">Featured Products</p>
+        <h2 class="section-title">Curated for the connoisseur</h2>
+      </div>
+      <button class="view-all">View All <i class="ti ti-arrow-right" style="font-size:13px"></i></button>
+    </div>
+    <div class="prod-grid">
+      <div class="prod-card">
+        <span class="prod-badge">Bestseller</span>
+        <div class="prod-img-area">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="12" y="20" width="48" height="32" rx="2"/><rect x="20" y="28" width="14" height="16" rx="1"/><rect x="38" y="28" width="14" height="8" rx="1"/><circle cx="45" cy="42" r="2"/><line x1="36" y1="52" x2="36" y2="60"/><line x1="24" y1="60" x2="48" y2="60"/></svg>
+        </div>
+        <p class="prod-title">Elysium Smart Panel</p>
+        <p class="prod-sub">32-way intelligent distribution board</p>
+        <div class="prod-footer">
+          <span class="prod-price">&#8377;89,500</span>
+          <button class="prod-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire <i class="ti ti-arrow-right" style="font-size:11px"></i></button>
+        </div>
+      </div>
+      <div class="prod-card">
+        <span class="prod-badge">New</span>
+        <div class="prod-img-area">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="30" r="14"/><path d="M28 24 L36 16 L44 24 L42 36 L30 36 Z"/><line x1="36" y1="44" x2="36" y2="56"/><circle cx="36" cy="58" r="2"/></svg>
+        </div>
+        <p class="prod-title">Lumière Pendant Series</p>
+        <p class="prod-sub">Hand-blown glass, dimmable LED</p>
+        <div class="prod-footer">
+          <span class="prod-price">&#8377;24,000</span>
+          <button class="prod-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire <i class="ti ti-arrow-right" style="font-size:11px"></i></button>
+        </div>
+      </div>
+      <div class="prod-card">
+        <span class="prod-badge">Premium</span>
+        <div class="prod-img-area">
+          <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="18" y="22" width="36" height="28" rx="3"/><rect x="24" y="28" width="10" height="10" rx="1"/><rect x="38" y="28" width="10" height="10" rx="1"/><rect x="24" y="42" width="10" height="4" rx="1"/><rect x="38" y="42" width="10" height="4" rx="1"/><line x1="36" y1="50" x2="36" y2="58"/><circle cx="36" cy="16" r="4"/></svg>
+        </div>
+        <p class="prod-title">Axente Touch Module</p>
+        <p class="prod-sub">Legrand – 6-gang capacitive glass</p>
+        <div class="prod-footer">
+          <span class="prod-price">&#8377;18,750</span>
+          <button class="prod-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Enquire <i class="ti ti-arrow-right" style="font-size:11px"></i></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="why" id="why">
+    <div class="why-left">
+      <p class="section-eyebrow">Why Voltaire</p>
+      <h2 class="section-title">We don't just sell products.<br>We deliver confidence.</h2>
+      <p class="why-body">Every project is treated as a long-term relationship. Our team of certified engineers and design consultants work alongside architects, interior designers, and homeowners to deliver outcomes that exceed specification.</p>
+      <blockquote class="why-signature">"Electrical work should be invisible in execution and unforgettable in impact."</blockquote>
+      <button class="btn-primary" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Start a Project</button>
+    </div>
+    <div class="why-right">
+      <div class="why-box">
+        <div class="why-box-icon"><i class="ti ti-certificate" aria-hidden="true"></i></div>
+        <p class="why-box-title">Certified Engineers</p>
+        <p class="why-box-desc">Every installation is handled by licensed, insured professionals with 10+ years of field experience.</p>
+      </div>
+      <div class="why-box">
+        <div class="why-box-icon"><i class="ti ti-award" aria-hidden="true"></i></div>
+        <p class="why-box-title">Authorised Dealer</p>
+        <p class="why-box-desc">Genuine products with manufacturer warranty. No grey imports, no substitutes.</p>
+      </div>
+      <div class="why-box">
+        <div class="why-box-icon"><i class="ti ti-headset" aria-hidden="true"></i></div>
+        <p class="why-box-title">Priority Support</p>
+        <p class="why-box-desc">Dedicated account managers and 4-hour response SLA for all AMC customers.</p>
+      </div>
+      <div class="why-box">
+        <div class="why-box-icon"><i class="ti ti-palette" aria-hidden="true"></i></div>
+        <p class="why-box-title">Design Consultation</p>
+        <p class="why-box-desc">Free lighting and automation design sessions with every project above &#8377;3 lakhs.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="test-header">
+      <p class="section-eyebrow">Client Voices</p>
+      <h2 class="section-title">Trusted by those who demand the best</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test-card">
+        <p class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p class="test-quote">"They transformed our 4,000 sq ft home into a fully automated space. The attention to detail was extraordinary — every switch, every light, every sensor placed with purpose."</p>
+        <p class="test-author">Arjun Mehta</p>
+        <p class="test-role">Architect, Chennai</p>
+      </div>
+      <div class="test-card">
+        <p class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p class="test-quote">"Our boutique hotel project was delivered on time and on spec. The lighting design alone has become a talking point among guests. Exceptional craftsmanship."</p>
+        <p class="test-author">Priya Krishnaswamy</p>
+        <p class="test-role">Hospitality Director, Coimbatore</p>
+      </div>
+      <div class="test-card">
+        <p class="test-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</p>
+        <p class="test-quote">"From the initial consultation to the final walkthrough, the team was professional, knowledgeable, and genuinely passionate. I wouldn't go anywhere else."</p>
+        <p class="test-author">Vikram Sundaram</p>
+        <p class="test-role">Developer, Madurai</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="contact-left">
+      <p class="section-eyebrow">Get in Touch</p>
+      <h2 class="section-title">Start your project with a conversation</h2>
+      <p class="contact-body">Whether you're planning a new build, renovation, or simply upgrading your existing systems — our consultants are ready to help you design the perfect solution.</p>
+      <div class="contact-info">
+        <div class="contact-info-item">
+          <i class="ti ti-map-pin" aria-hidden="true"></i>
+          <span>12, Anna Nagar, Madurai – 625 020<br><span style="color:var(--muted);font-size:13px">Showroom open Mon–Sat, 9am to 7pm</span></span>
+        </div>
+        <div class="contact-info-item">
+          <i class="ti ti-phone" aria-hidden="true"></i>
+          <span>+91 98400 00000</span>
+        </div>
+        <div class="contact-info-item">
+          <i class="ti ti-mail" aria-hidden="true"></i>
+          <span>hello@voltaire.in</span>
+        </div>
+      </div>
+    </div>
+    <form class="contact-form" onsubmit="handleSubmit(event)">
+      <div class="form-row">
+        <div class="form-field">
+          <label class="form-label" for="name">Your Name</label>
+          <input class="form-input" id="name" name="name" type="text" placeholder="Eg. Rahul Sharma" required>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="phone">Phone</label>
+          <input class="form-input" id="phone" name="phone" type="tel" placeholder="+91 98..." required>
+        </div>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="email">Email</label>
+        <input class="form-input" id="email" name="email" type="email" placeholder="you@example.com" required>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="interest">I'm interested in</label>
+        <select class="form-input" id="interest" name="interest">
+          <option>Home Automation</option>
+          <option>Architectural Lighting</option>
+          <option>Premium Switchgear</option>
+          <option>Solar &amp; EV Charging</option>
+          <option>AMC / Service Contract</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="message">Tell us about your project</label>
+        <textarea class="form-input" id="message" name="message" placeholder="A brief description of your project, space size, timeline..."></textarea>
+      </div>
+      <button type="submit" class="form-submit">Submit Enquiry</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Voltaire</div>
+    <div class="footer-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 Voltaire Electrical. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = 'Thank you — we\'ll be in touch!';
+      btn.style.background = '#3B6D11';
+      btn.style.color = '#fff';
+      btn.disabled = true;
+    }
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-links a, .nav-cta').forEach(function(el) {
+      el.addEventListener('click', function() {
+        document.getElementById('main-nav').classList.remove('nav-mobile-open');
+      });
+    });
+  </script>
+
+</body>
+</html>
